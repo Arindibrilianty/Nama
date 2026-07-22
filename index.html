@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untukmu, Sayang ❤️</title>
+    <!-- Font Elegan Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palet Warna Luxury Romantic */
+            --burgundy: #791812;
+            --wine: #9B2C2C;
+            --rose: #C97A8A;
+            --blush: #F7D6DD;
+            --champagne: #F5E6D3;
+            --ivory: #FFF9F5;
+            --gold: #D4AF37;
+            --rosegold: #E7B7A5;
+            --darkchoc: #2C1815;
+            
+            /* Dynamic Background Color */
+            --current-bg: #2C1815;
+            --current-text: #F5E6D3;
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 249, 245, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--current-bg);
+            color: var(--current-text);
+            overflow: hidden;
+            transition: background-color 1.5s cubic-bezier(0.4, 0, 0.2, 1), color 1.5s ease;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .title-text, .romantic-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Ambient Backgrounds */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 150vw;
+            height: 150vw;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(155, 44, 44, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+            transition: all 2s ease;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, transparent 40%, rgba(26, 15, 13, 0.8) 120%);
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 1.5s ease;
+            opacity: 1;
+        }
+
+        /* Canvas Particle System */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Page Layout */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.5s, transform 1.5s ease;
+            z-index: 20;
+            transform: scale(0.98);
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: var(--glass-shadow);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Cat Component */
+        .cat-container {
+            width: 130px;
+            height: 130px;
+            margin-bottom: 25px;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 30;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2));
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cat-container svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Page 1: Password */
+        #page-1 {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .title-text {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--current-text);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .subtitle-text {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--rosegold);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Password Dots - Token Style */
+        .token-screen {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 45px;
+            padding: 20px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(231, 183, 165, 0.3); /* Rosegold border */
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 2px solid var(--rosegold);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .dot.filled {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            box-shadow: 0 0 15px var(--gold), inset 0 0 5px rgba(255,255,255,0.5);
+            transform: scale(1.4);
+        }
+
+        .dot.error {
+            background-color: #555;
+            border-color: #333;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .shake {
+            animation: shakePremium 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shakePremium {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        /* Keypad Hati Premium */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 320px;
+            width: 100%;
+        }
+
+        .key-btn {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 100%;
+            transform: translate(-50%, -50%) scale(0);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: transform 0.4s ease;
+            z-index: 0;
+        }
+
+        .key-btn:active::before {
+            transform: translate(-50%, -50%) scale(1.5);
+            transition: transform 0s;
+        }
+
+        .key-btn:active {
+            transform: scale(0.9);
+        }
+
+        .key-btn svg {
+            width: 100%;
+            height: 100%;
+            fill: url(#rosegold-grad);
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+            z-index: 1;
+        }
+
+        .key-btn:hover svg {
+            fill: url(#burgundy-grad);
+            filter: drop-shadow(0 10px 20px rgba(121, 24, 18, 0.4));
+            transform: scale(1.05);
+        }
+
+        .key-btn span {
+            position: absolute;
+            color: var(--ivory);
+            font-size: 26px;
+            font-weight: 500;
+            z-index: 2;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            pointer-events: none;
+        }
+
+        /* Modal Error */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 8, 7, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: all 0.6s ease;
+            z-index: 100;
+        }
+        
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: linear-gradient(145deg, #3D1919, #2C1815);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--ivory);
+            padding: 40px 30px;
+            border-radius: 32px;
+            text-align: center;
+            max-width: 85%; width: 340px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.05);
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+
+        .modal-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--rosegold);
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, var(--burgundy), var(--wine));
+            color: var(--ivory);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(121, 24, 18, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(121, 24, 18, 0.5);
+            background: linear-gradient(135deg, var(--wine), var(--burgundy));
+        }
+
+        /* Lockout Screen */
+        #lockout-screen {
+            background: #110908;
+            color: var(--rosegold);
+            text-align: center;
+            padding: 40px;
+        }
+        #lockout-screen h2 {
+            font-size: 24px; font-weight: 400; line-height: 1.6; font-style: italic;
+        }
+
+        /* Page 2: Calendar */
+        .romantic-title {
+            font-size: 46px;
+            color: var(--burgundy);
+            margin-bottom: 25px;
+            text-shadow: 0 2px 15px rgba(255, 255, 255, 0.8);
+            z-index: 20;
+        }
+
+        .calendar-wrapper {
+            width: 90%; max-width: 380px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 50px rgba(121, 24, 18, 0.08);
+        }
+
+        .cal-header {
+            text-align: center; font-size: 22px; font-weight: 600;
+            color: var(--burgundy); margin-bottom: 20px; padding-bottom: 15px;
+            border-bottom: 1px solid rgba(121, 24, 18, 0.15);
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 1px;
+        }
+
+        .cal-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px 5px; text-align: center;
+        }
+
+        .cal-day-name {
+            font-size: 11px; font-weight: 600; color: var(--rose);
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+        }
+
+        .cal-day {
+            font-size: 14px; font-weight: 500; width: 34px; height: 34px;
+            display: flex; align-items: center; justify-content: center;
+            margin: auto; border-radius: 50%; color: var(--darkchoc);
+            transition: all 0.3s;
+        }
+
+        .cal-day.special {
+            background: linear-gradient(135deg, var(--rose), var(--burgundy));
+            color: white; position: relative;
+            box-shadow: 0 5px 15px rgba(121, 24, 18, 0.4);
+            animation: heartbeat 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+            font-weight: 700;
+        }
+
+        .cal-day.special::after {
+            content: '';
+            position: absolute;
+            top: -5px; right: -5px; width: 12px; height: 12px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" fill="%23D4AF37"/></svg>') no-repeat center;
+            animation: floatHeart 2.5s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(121, 24, 18, 0.4); }
+            15% { transform: scale(1.15); box-shadow: 0 0 25px rgba(121, 24, 18, 0.6); }
+            30% { transform: scale(1); box-shadow: 0 5px 15px rgba(121, 24, 18, 0.4); }
+            45% { transform: scale(1.15); box-shadow: 0 0 25px rgba(121, 24, 18, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(121, 24, 18, 0.4); }
+        }
+
+        .next-btn {
+            margin-top: 40px; z-index: 20;
+            background: transparent; border: 1px solid var(--burgundy);
+            color: var(--burgundy); padding: 14px 35px; border-radius: 35px;
+            font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; font-family: 'Montserrat', sans-serif;
+            transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+
+        .next-btn::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            background: linear-gradient(135deg, var(--burgundy), var(--wine));
+            transition: all 0.4s ease; z-index: -1;
+        }
+        .next-btn:active::before { width: 100%; }
+        .next-btn:active { color: var(--ivory); border-color: transparent; box-shadow: 0 10px 25px rgba(121, 24, 18, 0.4); }
+
+        /* Page 3: Greeting */
+        #page-3 { perspective: 1000px; }
+
+        .gallery-container {
+            position: relative; width: 100%; max-width: 450px; height: 380px;
+            display: flex; align-items: center; justify-content: center;
+            transform-style: preserve-3d; margin-bottom: 30px; z-index: 20;
+        }
+
+        .gal-item {
+            position: absolute; border-radius: 20px; opacity: 0;
+            transition: all 2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            filter: drop-shadow(0 20px 30px rgba(121, 24, 18, 0.15));
+        }
+
+        .gal-item img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+
+        /* Posisi awal 3D */
+        .photo-main { width: 240px; height: 300px; transform: translateZ(-300px) scale(0.6) rotateY(30deg); z-index: 3; }
+        .balloon { width: 130px; height: 160px; transform: translate(-120px, -120px) translateZ(-200px) scale(0.5); z-index: 2; }
+        .cake { width: 160px; height: 160px; transform: translate(120px, 120px) translateZ(-250px) scale(0.5); z-index: 4; }
+
+        /* Posisi Akhir 3D */
+        #page-3.active .photo-main { transform: translateZ(20px) scale(1) rotateY(0deg); opacity: 1; transition-delay: 0.4s; }
+        #page-3.active .balloon { transform: translate(-110px, -90px) translateZ(80px) scale(1) rotate(-8deg); opacity: 1; transition-delay: 0.8s; animation: floating 5s ease-in-out infinite 2s; }
+        #page-3.active .cake { transform: translate(90px, 110px) translateZ(100px) scale(1) rotate(6deg); opacity: 1; transition-delay: 1.2s; }
+
+        .greeting-text {
+            text-align: center; padding: 0 25px; opacity: 0;
+            transform: translateY(30px); transition: opacity 1.5s ease, transform 1.5s ease;
+            z-index: 20;
+        }
+
+        #page-3.active .greeting-text { opacity: 1; transform: translateY(0); transition-delay: 1.8s; }
+
+        .greeting-text h1 {
+            font-size: 42px; color: var(--burgundy); margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .greeting-text p {
+            font-size: 16px; line-height: 1.8; color: var(--darkchoc); font-weight: 500;
+        }
+
+        .next-text-btn {
+            position: absolute; bottom: 40px; right: 35px;
+            font-size: 13px; font-weight: 600; color: var(--burgundy);
+            text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; opacity: 0; z-index: 30;
+            animation: shimmerText 2s infinite;
+        }
+        
+        #page-3.active .next-text-btn { opacity: 1; transition: opacity 1.5s; transition-delay: 3s; }
+
+        @keyframes shimmerText {
+            0%, 100% { opacity: 0.6; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(5px); text-shadow: 0 0 10px rgba(121, 24, 18, 0.3); }
+        }
+
+        /* Page 4: Letter */
+        #page-4 { justify-content: flex-start; padding: 60px 20px 80px 20px; overflow-y: auto; }
+
+        .letter-container {
+            max-width: 650px; width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 45px 35px; margin-top: 40px;
+            border-color: rgba(255,255,255,0.9);
+            box-shadow: 0 20px 50px rgba(121, 24, 18, 0.08);
+            z-index: 20;
+        }
+
+        .letter-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+            border-radius: inherit; pointer-events: none;
+        }
+
+        .letter-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px; line-height: 1.85; color: var(--darkchoc);
+            text-align: justify; position: relative; z-index: 2;
+        }
+
+        .letter-content p { margin-bottom: 22px; min-height: 1em; }
+        
+        .cursor-type {
+            display: inline-block; width: 2px; height: 18px;
+            background-color: var(--burgundy); animation: blinkCursor 0.8s infinite;
+            vertical-align: middle; margin-left: 4px;
+        }
+        @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- SVG Definitions for Gradients -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="burgundy-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9B2C2C" />
+                <stop offset="100%" stop-color="#791812" />
+            </linearGradient>
+            <linearGradient id="rosegold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7D6DD" />
+                <stop offset="100%" stop-color="#E7B7A5" />
+            </linearGradient>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF9F5" />
+                <stop offset="100%" stop-color="#D4AF37" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Global Background Elements -->
+    <div class="ambient-glow" id="ambient-glow"></div>
+    <div class="vignette" id="vignette"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- PAGE 1: PASSWORD -->
+    <section id="page-1" class="page active">
+        <!-- SVG Kucing Premium -->
+        <div class="cat-container" id="cat-wrapper">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tubuh/Kepala (Warna broken white agar premium) -->
+                <circle cx="100" cy="100" r="70" fill="#FCFBF9" stroke="#2C1815" stroke-width="2.5"/>
+                <!-- Telinga Kiri -->
+                <path d="M 45 60 L 25 15 L 75 40 Z" fill="#FCFBF9" stroke="#2C1815" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M 42 55 L 30 25 L 65 42 Z" fill="#F7D6DD"/>
+                <!-- Telinga Kanan -->
+                <path d="M 155 60 L 175 15 L 125 40 Z" fill="#FCFBF9" stroke="#2C1815" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M 158 55 L 170 25 L 135 42 Z" fill="#F7D6DD"/>
+                <!-- Blush (Pipi) Rosegold -->
+                <circle cx="62" cy="115" r="14" fill="#E7B7A5" opacity="0.7" filter="blur(2px)"/>
+                <circle cx="138" cy="115" r="14" fill="#E7B7A5" opacity="0.7" filter="blur(2px)"/>
+                <!-- Hidung -->
+                <path d="M 96 110 L 104 110 L 100 115 Z" fill="#C97A8A"/>
+                
+                <!-- Grup Mata -->
+                <g id="eyes-normal">
+                    <circle cx="70" cy="95" r="7.5" fill="#2C1815"/>
+                    <circle cx="130" cy="95" r="7.5" fill="#2C1815"/>
+                    <circle cx="68" cy="93" r="2.5" fill="#FFF"/>
+                    <circle cx="128" cy="93" r="2.5" fill="#FFF"/>
+                </g>
+                <g id="eyes-happy" style="display:none;">
+                    <path d="M 60 95 Q 70 85 80 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M 120 95 Q 130 85 140 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+                <g id="eyes-sad" style="display:none;">
+                    <path d="M 60 90 Q 70 98 80 90" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M 120 90 Q 130 98 140 90" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+                
+                <!-- Grup Mulut -->
+                <g id="mouth-normal">
+                    <path d="M 90 120 Q 100 128 110 120" fill="none" stroke="#2C1815" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g id="mouth-happy" style="display:none;">
+                    <path d="M 88 120 Q 100 140 112 120" fill="#C97A8A" stroke="#2C1815" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Lidah -->
+                    <path d="M 94 128 Q 100 135 106 128 Z" fill="#F7D6DD"/>
+                </g>
+                <g id="mouth-sad" style="display:none;">
+                    <path d="M 90 126 Q 100 118 110 126" fill="none" stroke="#2C1815" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g id="mouth-surprised" style="display:none;">
+                    <circle cx="100" cy="125" r="7" fill="#2C1815"/>
+                </g>
+
+                <!-- Air Mata (Sedih/Menangis) -->
+                <g id="tears" style="display:none;">
+                    <path d="M 65 105 Q 65 125 70 135 Q 75 125 75 105 Z" fill="#E7B7A5" opacity="0.8"/>
+                    <path d="M 125 105 Q 125 125 130 135 Q 135 125 135 105 Z" fill="#E7B7A5" opacity="0.8"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="title-text" id="title-msg">Masukkan Password</div>
+        <div class="subtitle-text" id="subtitle-msg">8 Digit Tanggal Spesial Kita</div>
+
+        <div class="glass-card token-screen" id="pwd-display">
+            <div class="dot" id="dot-0"></div>
+            <div class="dot" id="dot-1"></div>
+            <div class="dot" id="dot-2"></div>
+            <div class="dot" id="dot-3"></div>
+            <div class="dot" id="dot-4"></div>
+            <div class="dot" id="dot-5"></div>
+            <div class="dot" id="dot-6"></div>
+            <div class="dot" id="dot-7"></div>
+        </div>
+
+        <div class="keypad" id="keypad">
+            <!-- Keypad Buttons -->
+            <button class="key-btn" onclick="handleKeyPress('1')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>1</span></button>
+            <button class="key-btn" onclick="handleKeyPress('2')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>2</span></button>
+            <button class="key-btn" onclick="handleKeyPress('3')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>3</span></button>
+            <button class="key-btn" onclick="handleKeyPress('4')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>4</span></button>
+            <button class="key-btn" onclick="handleKeyPress('5')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>5</span></button>
+            <button class="key-btn" onclick="handleKeyPress('6')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>6</span></button>
+            <button class="key-btn" onclick="handleKeyPress('7')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>7</span></button>
+            <button class="key-btn" onclick="handleKeyPress('8')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>8</span></button>
+            <button class="key-btn" onclick="handleKeyPress('9')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>9</span></button>
+            <div></div>
+            <button class="key-btn" onclick="handleKeyPress('0')"><svg viewBox="0 0 100 100"><path d="M 50 90 C 50 90 10 60 10 30 C 10 10 35 10 50 30 C 65 10 90 10 90 30 C 90 60 50 90 50 90 Z" /></svg><span>0</span></button>
+            <div></div>
+        </div>
+    </section>
+
+    <!-- Modal Error -->
+    <div class="modal-overlay" id="error-modal">
+        <div class="modal-content">
+            <div class="modal-text">Yah... ternyata kamu belum mengingat password spesial ini.</div>
+            <button class="modal-btn" onclick="resetPassword()">Coba Lagi</button>
+        </div>
+    </div>
+
+    <!-- Lockout Screen -->
+    <section id="lockout-screen" class="page">
+        <svg viewBox="0 0 200 200" width="160" height="160" style="margin-bottom: 30px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));">
+            <circle cx="100" cy="100" r="70" fill="#2C1815" stroke="#9B2C2C" stroke-width="2"/>
+            <path d="M 60 90 Q 70 98 80 90" fill="none" stroke="#E7B7A5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 120 90 Q 130 98 140 90" fill="none" stroke="#E7B7A5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 90 126 Q 100 118 110 126" fill="none" stroke="#E7B7A5" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 65 105 Q 65 125 70 140 Q 75 125 75 105 Z" fill="#C97A8A" opacity="0.6"/>
+            <path d="M 125 105 Q 125 125 130 140 Q 135 125 135 105 Z" fill="#C97A8A" opacity="0.6"/>
+        </svg>
+        <h2>Aku benar-benar kecewa...<br><br>ternyata kamu belum mengingat tanggal yang begitu berarti untuk kita.</h2>
+    </section>
+
+    <!-- PAGE 2: CALENDAR -->
+    <section id="page-2" class="page">
+        <!-- Cat Senyum -->
+        <div class="cat-container" style="width: 110px; height: 110px; z-index: 25; animation-duration: 5s;">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="70" fill="#FCFBF9" stroke="#2C1815" stroke-width="2"/>
+                <path d="M 45 60 L 25 15 L 75 40 Z" fill="#FCFBF9" stroke="#2C1815" stroke-width="2"/>
+                <path d="M 42 55 L 30 25 L 65 42 Z" fill="#F7D6DD"/>
+                <path d="M 155 60 L 175 15 L 125 40 Z" fill="#FCFBF9" stroke="#2C1815" stroke-width="2"/>
+                <path d="M 158 55 L 170 25 L 135 42 Z" fill="#F7D6DD"/>
+                <circle cx="62" cy="115" r="14" fill="#E7B7A5" opacity="0.7" filter="blur(2px)"/>
+                <circle cx="138" cy="115" r="14" fill="#E7B7A5" opacity="0.7" filter="blur(2px)"/>
+                <path d="M 96 110 L 104 110 L 100 115 Z" fill="#C97A8A"/>
+                <path d="M 60 95 Q 70 85 80 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 120 95 Q 130 85 140 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 90 120 Q 100 128 110 120" fill="none" stroke="#2C1815" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1 class="romantic-title">Hari Spesialmu</h1>
+        <div class="glass-card calendar-wrapper">
+            <div class="cal-header">November 2026</div>
+            <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <button class="next-btn" onclick="goToPage(3)">Buka Kejutannya</button>
+    </section>
+
+    <!-- PAGE 3: GREETING -->
+    <section id="page-3" class="page">
+        <div class="gallery-container">
+            <div class="gal-item balloon"><img src="balon_love.png" alt="Balon Hati" onerror="this.style.display='none'"></div>
+            <div class="gal-item cake"><img src="kue_ulang_tahun.png" alt="Kue Ulang Tahun" onerror="this.style.display='none'"></div>
+            <div class="gal-item photo-main"><img src="foto.png" alt="Foto Kita" onerror="this.style.display='none'; this.parentElement.style.background='var(--blush)'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.innerHTML='<span style=\'color:var(--burgundy); font-weight:bold; font-family:Montserrat\'>[Foto Pasangan]</span>'"></div>
+        </div>
+        <div class="greeting-text">
+            <h1>Selamat Ulang Tahun Sayang</h1>
+            <p>Hari ini adalah tentangmu.<br>Tentang seseorang yang telah membuat<br>duniaku jauh lebih indah.</p>
+        </div>
+        <div class="next-text-btn" onclick="goToPage(4)">Halaman Selanjutnya →</div>
+    </section>
+
+    <!-- PAGE 4: LETTER -->
+    <section id="page-4" class="page">
+        <!-- Cat di pojok -->
+        <div class="cat-container" style="position: absolute; top: 20px; right: 20px; width: 90px; height: 90px; animation-duration: 6s;">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="70" fill="#FCFBF9" />
+                <path d="M 45 60 L 25 15 L 75 40 Z" fill="#FCFBF9" />
+                <path d="M 155 60 L 175 15 L 125 40 Z" fill="#FCFBF9" />
+                <path d="M 96 110 L 104 110 L 100 115 Z" fill="#C97A8A"/>
+                <path d="M 60 95 Q 70 85 80 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 120 95 Q 130 85 140 95" fill="none" stroke="#2C1815" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 88 120 Q 100 140 112 120" fill="#C97A8A" stroke="#2C1815" stroke-width="3"/>
+            </svg>
+        </div>
+        
+        <div class="glass-card letter-container">
+            <div class="letter-content" id="letter-content">
+                <!-- Diketik via JS -->
+            </div>
+            <span class="cursor-type" id="cursor"></span>
+        </div>
+    </section>
+
+    <script>
+        // Data & State Utama (TIDAK ADA PERUBAHAN LOGIKA)
+        const targetPassword = "01112005";
+        let currentPassword = "";
+        let errorCount = 0;
+        let isTyping = false;
+
+        // Colors for progression
+        const colorSteps = [
+            '#2C1815', // 0: Dark Chocolate (Misterius)
+            '#3a1c1a', // 1
+            '#471f1e', // 2
+            '#552323', // 3
+            '#652727', // 4
+            '#791812', // 5: Burgundy
+            '#9B2C2C', // 6: Wine
+            '#C97A8A', // 7: Rose
+            '#FFF9F5'  // 8: Ivory (Ceraha, sukses)
+        ];
+
+        // Referensi Elemen DOM
+        const body = document.body;
+        const pwdDisplay = document.getElementById('pwd-display');
+        const catWrapper = document.getElementById('cat-wrapper');
+        const ambientGlow = document.getElementById('ambient-glow');
+        const vignette = document.getElementById('vignette');
+        const titleMsg = document.getElementById('title-msg');
+        const subtitleMsg = document.getElementById('subtitle-msg');
+        
+        // Elemen SVG Kucing
+        const catEyesNormal = document.getElementById('eyes-normal');
+        const catEyesHappy = document.getElementById('eyes-happy');
+        const catEyesSad = document.getElementById('eyes-sad');
+        const catMouthNormal = document.getElementById('mouth-normal');
+        const catMouthHappy = document.getElementById('mouth-happy');
+        const catMouthSad = document.getElementById('mouth-sad');
+        const catMouthSurprised = document.getElementById('mouth-surprised');
+        const catTears = document.getElementById('tears');
+
+        function setCatExpression(exp) {
+            catEyesNormal.style.display = 'none';
+            catEyesHappy.style.display = 'none';
+            catEyesSad.style.display = 'none';
+            catMouthNormal.style.display = 'none';
+            catMouthHappy.style.display = 'none';
+            catMouthSad.style.display = 'none';
+            catMouthSurprised.style.display = 'none';
+            catTears.style.display = 'none';
+
+            switch(exp) {
+                case 'normal':
+                    catEyesNormal.style.display = 'block';
+                    catMouthNormal.style.display = 'block';
+                    break;
+                case 'happy':
+                    catEyesHappy.style.display = 'block';
+                    catMouthHappy.style.display = 'block';
+                    break;
+                case 'sad':
+                    catEyesSad.style.display = 'block';
+                    catMouthSad.style.display = 'block';
+                    break;
+                case 'cry':
+                    catEyesSad.style.display = 'block';
+                    catMouthSad.style.display = 'block';
+                    catTears.style.display = 'block';
+                    break;
+                case 'surprised':
+                    catEyesNormal.style.display = 'block';
+                    catMouthSurprised.style.display = 'block';
+                    break;
+            }
+        }
+
+        function handleKeyPress(num) {
+            if (currentPassword.length >= 8) return;
+
+            currentPassword += num;
+            const index = currentPassword.length - 1;
+            const dot = document.getElementById(`dot-${index}`);
+            dot.classList.add('filled');
+
+            const isCorrectSoFar = targetPassword.startsWith(currentPassword);
+
+            if (isCorrectSoFar) {
+                // Berjalan Benar -> Terang & Romantis
+                setCatExpression('happy');
+                let stepColor = colorSteps[currentPassword.length];
+                document.documentElement.style.setProperty('--current-bg', stepColor);
+                
+                // Ubah teks saat terang
+                if(currentPassword.length >= 7) {
+                    document.documentElement.style.setProperty('--current-text', '#2C1815');
+                    vignette.style.opacity = '0';
+                }
+
+                ambientGlow.style.background = `radial-gradient(circle, rgba(201, 122, 138, ${0.1 + (currentPassword.length * 0.05)}) 0%, transparent 60%)`;
+                
+                spawnParticles('heart', 5 + (currentPassword.length * 2));
+                spawnParticles('sparkle', 3);
+                
+                dot.style.borderColor = 'var(--gold)';
+                dot.style.backgroundColor = 'var(--gold)';
+            } else {
+                // Salah ketik -> Suram
+                setCatExpression('sad');
+                document.documentElement.style.setProperty('--current-bg', '#1a0f0d');
+                document.documentElement.style.setProperty('--current-text', '#E7B7A5');
+                vignette.style.opacity = '1';
+                ambientGlow.style.background = 'radial-gradient(circle, rgba(44, 24, 21, 0.8) 0%, transparent 60%)';
+                
+                pwdDisplay.classList.remove('shake');
+                void pwdDisplay.offsetWidth;
+                pwdDisplay.classList.add('shake');
+                spawnParticles('broken_heart', 15);
+                
+                for (let i = 0; i <= index; i++) {
+                    document.getElementById(`dot-${i}`).classList.add('error');
+                    document.getElementById(`dot-${i}`).classList.remove('filled');
+                }
+            }
+
+            if (currentPassword.length === 8) {
+                setTimeout(() => {
+                    if (currentPassword === targetPassword) {
+                        handleSuccess();
+                    } else {
+                        handleError();
+                    }
+                }, 400);
+            }
+        }
+
+        function handleSuccess() {
+            setCatExpression('happy');
+            document.documentElement.style.setProperty('--current-bg', 'var(--ivory)');
+            document.documentElement.style.setProperty('--current-text', 'var(--darkchoc)');
+            vignette.style.opacity = '0';
+            ambientGlow.style.background = 'radial-gradient(circle, rgba(247, 214, 221, 0.6) 0%, transparent 70%)';
+            
+            spawnParticles('confetti', 150);
+            spawnParticles('sparkle', 50);
+            catWrapper.style.transform = 'scale(1.2) translateY(-20px)';
+            
+            setTimeout(() => {
+                goToPage(2);
+                initCalendar();
+            }, 3000);
+        }
+
+        function handleError() {
+            errorCount++;
+            setCatExpression('cry');
+            sceneState = 'rain'; 
+            document.documentElement.style.setProperty('--current-bg', '#110908');
+            vignette.style.opacity = '1';
+
+            if (errorCount === 1) {
+                document.getElementById('error-modal').classList.add('active');
+            } else {
+                document.getElementById('page-1').classList.remove('active');
+                document.getElementById('error-modal').classList.remove('active');
+                document.getElementById('lockout-screen').classList.add('active');
+                sceneState = 'heavy_rain';
+            }
+        }
+
+        function resetPassword() {
+            currentPassword = "";
+            document.getElementById('error-modal').classList.remove('active');
+            pwdDisplay.classList.remove('shake');
+            
+            // Reset ke warna awal
+            document.documentElement.style.setProperty('--current-bg', colorSteps[0]);
+            document.documentElement.style.setProperty('--current-text', '#F5E6D3');
+            ambientGlow.style.background = 'radial-gradient(circle, rgba(155, 44, 44, 0.15) 0%, transparent 60%)';
+            vignette.style.opacity = '1';
+            
+            setCatExpression('normal');
+            sceneState = 'normal'; 
+            
+            for (let i = 0; i < 8; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                dot.className = 'dot';
+                dot.style.borderColor = 'var(--rosegold)';
+                dot.style.backgroundColor = 'transparent';
+            }
+        }
+
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const nextPage = document.getElementById(`page-${pageNum}`);
+            nextPage.classList.add('active');
+
+            if (pageNum === 2) {
+                sceneState = 'sakura'; // Ganti partikel jadi sakura elegan
+                document.documentElement.style.setProperty('--current-bg', 'var(--champagne)');
+            } else if (pageNum === 3) {
+                sceneState = 'sakura_light'; 
+                document.documentElement.style.setProperty('--current-bg', 'var(--blush)');
+                ambientGlow.style.background = 'radial-gradient(circle, rgba(255, 249, 245, 0.6) 0%, transparent 80%)';
+            } else if (pageNum === 4) {
+                sceneState = 'sakura';
+                document.documentElement.style.setProperty('--current-bg', 'var(--ivory)');
+                setTimeout(typeLetter, 1200);
+            }
+        }
+
+        function initCalendar() {
+            const grid = document.getElementById('cal-grid');
+            grid.innerHTML = '';
+            
+            const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            days.forEach(d => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'cal-day-name';
+                dayEl.textContent = d;
+                grid.appendChild(dayEl);
+            });
+
+            // November 2026 mulai hari Minggu (0)
+            const daysInMonth = 30;
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'cal-day';
+                dayCell.textContent = i;
+                if (i === 1) dayCell.classList.add('special');
+                grid.appendChild(dayCell);
+            }
+        }
+
+        // Teks Surat (Tidak Diubah)
+        const letterText = `Hai sayang...
+
+Hari ini, di tanggal yang sangat spesial ini, aku ingin menuangkan sedikit dari banyaknya isi hatiku untukmu.
+
+Aku selalu bersyukur kepada Tuhan karena telah menghadirkanmu di dunia ini, dan membawamu ke dalam jalan hidupku. Mempertemukan kita dalam sebuah takdir yang tak pernah aku duga sebelumnya.
+
+Bagiku, kamu adalah hadiah terindah yang pernah aku terima. Kehadiranmu mengubah banyak hal, mewarnai hari-hariku yang biasa menjadi penuh dengan kehangatan dan senyuman.
+
+Aku sangat bangga padamu. Bangga melihatmu terus berusaha, melihat caramu tertawa, dan bahkan sangat bangga saat melihatmu mencoba bangkit dari rasa lelah yang kamu rasakan. Kamu jauh lebih kuat dari yang kamu kira.
+
+Mungkin aku jarang mengatakannya dengan lantang, tapi aku ingin kamu tahu betapa berartinya kamu bagiku. Kamu adalah tempatku pulang, tempat di mana aku bisa menjadi diriku sendiri tanpa rasa takut.
+
+Cinta yang aku rasakan padamu tumbuh semakin besar setiap harinya. Sesederhana senyumanmu saja sudah mampu menenangkanku. 
+
+Aku berharap di usiamu yang baru ini, kamu selalu dilimpahi dengan kebahagiaan, kesehatan yang tak terputus, dan keberkahan dalam setiap langkahmu. 
+
+Semoga langkah kita ke depannya selalu diiringi dengan hal-hal baik. Aku ingin terus menemanimu, menggenggam tanganmu melewati susah dan senangnya dunia ini.
+
+Terima kasih sudah lahir ke dunia ini. Terima kasih sudah bertahan sejauh ini, dan terima kasih sudah memilihku untuk berada di sisimu.
+
+Selamat ulang tahun, kesayanganku, laki-laki hebatku. Aku mencintaimu, hari ini, esok, dan selamanya. ❤️`;
+
+        function typeLetter() {
+            if (isTyping) return;
+            isTyping = true;
+            const contentDiv = document.getElementById('letter-content');
+            const cursor = document.getElementById('cursor');
+            contentDiv.innerHTML = '';
+            
+            const paragraphs = letterText.split('\n\n');
+            let pIndex = 0;
+            let charIndex = 0;
+            
+            let currentP = document.createElement('p');
+            contentDiv.appendChild(currentP);
+
+            function typeChar() {
+                if (pIndex < paragraphs.length) {
+                    if (charIndex < paragraphs[pIndex].length) {
+                        const char = paragraphs[pIndex].charAt(charIndex);
+                        currentP.innerHTML += char;
+                        charIndex++;
+                        
+                        document.getElementById('page-4').scrollTop = document.getElementById('page-4').scrollHeight;
+                        
+                        let speed = 25 + Math.random() * 25; 
+                        if (['.', ',', '?', '!'].includes(char)) speed += 250; 
+                        
+                        setTimeout(typeChar, speed);
+                    } else {
+                        pIndex++;
+                        charIndex = 0;
+                        if (pIndex < paragraphs.length) {
+                            currentP = document.createElement('p');
+                            contentDiv.appendChild(currentP);
+                            setTimeout(typeChar, 600); 
+                        } else {
+                            cursor.style.display = 'none'; 
+                        }
+                    }
+                }
+            }
+            typeChar();
+        }
+
+        // --- SISTEM PARTIKEL (UPGRADED) ---
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let sceneState = 'normal'; // 'normal', 'rain', 'heavy_rain', 'sakura', 'sakura_light'
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(type, x, y) {
+                this.type = type;
+                this.x = x || canvas.width / 2;
+                this.y = y || canvas.height / 2;
+                this.size = Math.random() * 8 + 4;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * -4 - 1;
+                this.gravity = 0.05;
+                this.life = 1;
+                this.decay = Math.random() * 0.01 + 0.005;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = Math.random() * 0.1 - 0.05;
+                
+                if (type === 'heart') {
+                    this.color = (Math.random() > 0.5) ? '#9B2C2C' : '#C97A8A'; // Burgundy or Rose
+                }
+                
+                if (type === 'broken_heart') {
+                    this.color = '#333';
+                    this.speedY = Math.random() * -6 - 2;
+                    this.gravity = 0.15;
+                    this.decay = 0.02;
+                }
+
+                if (type === 'rain') {
+                    this.x = Math.random() * canvas.width;
+                    this.y = -20;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.speedY = Math.random() * 8 + 6;
+                    this.gravity = 0;
+                    this.decay = 0.008;
+                    this.color = 'rgba(231, 183, 165, 0.4)'; // Rosegold rain
+                }
+                
+                if (type === 'confetti') {
+                    this.x = canvas.width / 2;
+                    this.y = canvas.height / 2 + 50;
+                    this.speedX = Math.random() * 18 - 9;
+                    this.speedY = Math.random() * -18 - 5;
+                    this.gravity = 0.15;
+                    const colors = ['#9B2C2C', '#C97A8A', '#D4AF37', '#FFF9F5', '#E7B7A5'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+
+                if (type === 'sparkle') {
+                    this.x = (x) ? x + (Math.random()*40-20) : Math.random() * canvas.width;
+                    this.y = (y) ? y + (Math.random()*40-20) : Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.speedY = Math.random() * -1 - 0.5;
+                    this.gravity = 0;
+                    this.decay = 0.015;
+                    this.color = '#D4AF37'; // Gold
+                }
+
+                if (type === 'sakura') {
+                    this.x = Math.random() * canvas.width;
+                    this.y = -20;
+                    this.size = Math.random() * 6 + 4;
+                    this.speedX = Math.random() * 3 - 1.5;
+                    this.speedY = Math.random() * 2 + 1;
+                    this.gravity = 0;
+                    this.decay = 0.002; // Hidup lebih lama
+                    this.color = (Math.random() > 0.5) ? 'rgba(247, 214, 221, 0.7)' : 'rgba(255, 249, 245, 0.6)';
+                    this.rotSpeed = Math.random() * 0.04 - 0.02;
+                }
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += this.gravity;
+                this.rotation += this.rotSpeed;
+                this.life -= this.decay;
+                
+                // Swaying untuk sakura
+                if (this.type === 'sakura') {
+                    this.x += Math.sin(this.y * 0.02) * 0.5;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = Math.max(0, this.life);
+
+                if (this.type === 'heart' || this.type === 'confetti') {
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = (this.type === 'heart') ? 10 : 0;
+                    ctx.beginPath();
+                    const s = this.size / 20;
+                    ctx.scale(s, s);
+                    ctx.moveTo(0, 5);
+                    ctx.bezierCurveTo(-10, -10, -20, 5, 0, 20);
+                    ctx.bezierCurveTo(20, 5, 10, -10, 0, 5);
+                    ctx.fill();
+                } else if (this.type === 'broken_heart') {
+                    ctx.fillStyle = this.color;
+                    const s = this.size / 20;
+                    ctx.scale(s, s);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 5);
+                    ctx.bezierCurveTo(-10, -10, -20, 5, 0, 20);
+                    ctx.lineTo(-2, 12);
+                    ctx.lineTo(2, 8);
+                    ctx.fill();
+                } else if (this.type === 'rain') {
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(0, 0, this.size, this.size * 12);
+                } else if (this.type === 'sparkle') {
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === 'sakura') {
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = 'rgba(255,255,255,0.5)';
+                    ctx.shadowBlur = 5;
+                    ctx.beginPath();
+                    // Menggambar bentuk kelopak sederhana
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(this.size, -this.size, 0, -this.size*2);
+                    ctx.quadraticCurveTo(-this.size, -this.size, 0, 0);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        function spawnParticles(type, amount, x, y) {
+            for (let i = 0; i < amount; i++) {
+                particles.push(new Particle(type, x, y));
+            }
+        }
+
+        function animateLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Generate ambient particles based on scene
+            if (sceneState === 'rain' && Math.random() < 0.4) spawnParticles('rain', 3);
+            if (sceneState === 'heavy_rain' && Math.random() < 0.8) spawnParticles('rain', 8);
+            if (sceneState === 'sakura' && Math.random() < 0.05) spawnParticles('sakura', 1);
+            if (sceneState === 'sakura_light' && Math.random() < 0.02) spawnParticles('sakura', 1);
+            
+            // Random sparkles everywhere for magical feel
+            if (Math.random() < 0.03 && sceneState !== 'rain' && sceneState !== 'heavy_rain') {
+                spawnParticles('sparkle', 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.life <= 0 || p.y > canvas.height + 50) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.onload = () => {
+            setCatExpression('normal');
+            animateLoop(); 
+        };
+
+    </script>
+</body>
+</html>
